@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohammed Faiz Y — IT Student &amp; Aspiring Software Developer</title>
+  <meta name="description" content="3D interactive portfolio of Mohammed Faiz Y — B.Tech IT student and aspiring software developer building full-stack, Java/Spring Boot, and applied AI solutions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css?v=6">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- 3D WebGL Background Starfield & Ambient Orbs -->
+  <div id="webgl-bg" aria-hidden="true"></div>
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+
+  <!-- Interactive 2D Spark & Trail Cursor -->
+  <canvas id="spark-cursor" aria-hidden="true"></canvas>
+
+  <!-- Progressive Glitch / Cyber Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-statement">
+      <span class="preloader-word">Code</span>
+      <span class="preloader-word accent">Create</span>
+      <span class="preloader-word">Innovate</span>
+    </div>
+    <div class="preloader-counter">
+      <span class="digit-window">
+        <span class="digit-strip" id="tensStrip">
+          <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+        </span>
+      </span>
+      <span class="digit-window">
+        <span class="digit-strip" id="onesStrip">
+          <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+        </span>
+      </span>
+      <span class="preloader-percent">%</span>
+    </div>
+    <div class="preloader-bar"><div class="preloader-bar-fill" id="preloaderBar"></div></div>
+  </div>
+
+  <!-- Top Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Dynamic Glass Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#home" class="brand" aria-label="Mohammed Faiz Y — Home">
+        <span class="brand-mark">MF</span>
+        <span>Faiz.</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="themeToggleNav" class="icon-btn" type="button" aria-label="Switch theme"><i class="fas fa-sun"></i></button>
+        <a href="#contact" class="btn btn-primary btn-sm" data-magnetic>Let's Talk</a>
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">IT Student · Aspiring Software Developer</span>
+          <h1 class="hero-title">
+            <span class="greeting">Hello, I'm</span>
+            Mohammed Faiz Y
+          </h1>
+          <div class="role-typewriter" id="roleTypewriter" aria-live="off"></div>
+          <p class="hero-tagline">Building thoughtful digital experiences through code, creativity, and continuous learning.</p>
+          <p class="hero-intro">
+            I'm an Information Technology student and aspiring software developer exploring frontend development, Java, backend technologies, and practical software solutions. I enjoy transforming ideas into useful, intuitive applications while continuously strengthening my technical skills.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary" data-magnetic>
+              Explore My Work <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="Faiz_FSD_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-magnetic>
+              <i class="fas fa-file-pdf"></i> View Resume
+            </a>
+          </div>
+          <div class="hero-socials">
+            <a class="icon-btn" href="https://github.com/FAIZ1409" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a class="icon-btn" href="https://www.linkedin.com/in/mohammed-faiz-a82623290/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a class="icon-btn" href="https://leetcode.com/u/Mohammed_Faiz" target="_blank" rel="noopener noreferrer" aria-label="LeetCode"><i class="fas fa-code"></i></a>
+            <a class="icon-btn" href="mailto:faizacct@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <div class="hero-portrait-stage">
+          <div class="portrait-ring" aria-hidden="true"></div>
+          <div class="portrait-3d-card" id="heroPortraitCard">
+            <img id="heroPortraitFallback" src="img/SuitPic2.jpeg" alt="Portrait of Mohammed Faiz Y" width="400" height="500">
+            <div id="heroShardStage" class="hero-shard-stage" aria-hidden="true"></div>
+            <div class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Open to internships &amp; opportunities</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS SHOWCASE -->
+    <section class="stats-section" aria-label="Key milestones">
+      <div class="container">
+        <div class="glass-card stats-panel" id="statsPanel">
+          <div class="stats-spotlight" aria-hidden="true"></div>
+          <div class="stat-item" data-value="2027" data-decimals="0">
+            <div class="stat-fig"><span class="stat-num">2027</span></div>
+            <div class="stat-bar-track"><div class="stat-bar-fill"></div></div>
+            <div class="stat-label">B.Tech Graduation</div>
+          </div>
+          <div class="stat-item" data-value="8.64" data-decimals="2">
+            <div class="stat-fig"><span class="stat-num">8.64</span></div>
+            <div class="stat-bar-track"><div class="stat-bar-fill"></div></div>
+            <div class="stat-label">Current CGPA</div>
+          </div>
+          <div class="stat-item" data-value="800" data-decimals="0">
+            <div class="stat-fig"><span class="stat-num">800</span><span class="stat-suffix">+</span></div>
+            <div class="stat-bar-track"><div class="stat-bar-fill"></div></div>
+            <div class="stat-label">LeetCode Problems Solved</div>
+          </div>
+          <div class="stat-item" data-value="3" data-decimals="0">
+            <div class="stat-fig"><span class="stat-num">3</span></div>
+            <div class="stat-bar-track"><div class="stat-bar-fill"></div></div>
+            <div class="stat-label">Hackathon Finalist Placements</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Selected Work</span>
+          <h2 class="section-title">Featured <span class="accent-text">Projects.</span></h2>
+          <div class="section-bar"></div>
+          <p class="section-sub">Full-stack systems, geospatial &amp; applied AI platforms, and creative experiments. Click any card to inspect full details.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="fullstack">Full-stack</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI / ML</button>
+          <button type="button" class="filter-btn" data-filter="web">Web</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <div class="section-header" style="margin-bottom:1.5rem">
+            <span class="eyebrow">About Me</span>
+            <h2 class="section-title">Curious by nature, <span class="accent-text">practical</span> by habit.</h2>
+            <div class="section-bar"></div>
+          </div>
+          <p>I'm a <strong>B.Tech Information Technology student</strong> at St. Joseph's College of Engineering, Chennai, building a strong foundation across the full stack — from responsive interfaces in React to REST APIs and databases behind them.</p>
+          <p>I learn by building. Hackathons, internships, open-source contributions, and steady problem-solving practice have shaped how I approach software: understand the problem, ship something useful, then refine it.</p>
+
+          <div class="pillars-grid">
+            <div class="glass-card pillar-card">
+              <i class="fas fa-laptop-code" aria-hidden="true"></i>
+              <h3>Software Development</h3>
+              <p>Clean, maintainable, well-reasoned code.</p>
+            </div>
+            <div class="glass-card pillar-card">
+              <i class="fas fa-palette" aria-hidden="true"></i>
+              <h3>Frontend Experiences</h3>
+              <p>Responsive, intuitive interfaces.</p>
+            </div>
+            <div class="glass-card pillar-card">
+              <i class="fas fa-server" aria-hidden="true"></i>
+              <h3>Backend Systems</h3>
+              <p>APIs, data and server-side logic.</p>
+            </div>
+            <div class="glass-card pillar-card">
+              <i class="fas fa-seedling" aria-hidden="true"></i>
+              <h3>Continuous Learning</h3>
+              <p>Always upgrading skills and tools.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-visual">
+          <span class="pulse-ring" id="aboutRingA" aria-hidden="true"></span>
+          <span class="pulse-ring" id="aboutRingB" aria-hidden="true"></span>
+          <div class="about-photo-card" id="aboutPhotoCard">
+            <img src="img/SuitPassportPhoto.jpeg" alt="Mohammed Faiz Y" width="350" height="438">
+            <div class="light-sweep" id="aboutSweep" aria-hidden="true"></div>
+            <div class="about-photo-overlay">
+              <strong>Mohammed Faiz Y</strong>
+              <span>Full-Stack &amp; Java Developer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Where I've Applied It</span>
+          <h2 class="section-title">Work <span class="accent-text">Experience.</span></h2>
+          <div class="section-bar"></div>
+        </div>
+
+        <div class="timeline-wrap" id="experienceTimeline">
+          <div class="timeline-track" aria-hidden="true"><div class="timeline-progress" id="expProgress"></div></div>
+
+          <div class="exp-item">
+            <span class="exp-node" aria-hidden="true"></span>
+            <article class="glass-card exp-card">
+              <div class="exp-scan" aria-hidden="true"></div>
+              <div class="exp-meta">JUL 2026 — SEP 2026 · REMOTE</div>
+              <h3>Java Developer Intern</h3>
+              <p class="exp-org">Infosys Springboard Virtual Internship</p>
+              <ul class="exp-bullets">
+                <li>Built a real-time driver tracking module using Java, Spring Boot and WebSocket/STOMP, delivering live location updates in 50ms across simulated drivers.</li>
+                <li>Integrated a Spring Boot and Next.js shipment platform, adding multiple REST/STOMP endpoints.</li>
+                <li>Worked in an Agile team using Git to develop a shipment tracking platform, implementing Proof of Delivery (POD) capture and an ETL pipeline to automate shipment data processing up to 96%.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="exp-item">
+            <span class="exp-node" aria-hidden="true"></span>
+            <article class="glass-card exp-card">
+              <div class="exp-scan" aria-hidden="true"></div>
+              <div class="exp-meta">JAN 2026 — APR 2026 · REMOTE</div>
+              <h3>MERN Stack Developer Intern</h3>
+              <p class="exp-org">UptoSkills</p>
+              <ul class="exp-bullets">
+                <li>Developed full-stack web applications with MongoDB, Express.js, React and Node.js, improving API response time by 30%.</li>
+                <li>Built 10+ responsive UI components and integrated RESTful APIs, reducing page load time by 25%.</li>
+                <li>Collaborated in an agile team to deliver scalable solutions and improved stability through structured debugging.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="exp-item">
+            <span class="exp-node" aria-hidden="true"></span>
+            <article class="glass-card exp-card">
+              <div class="exp-scan" aria-hidden="true"></div>
+              <div class="exp-meta">JUL 2024 — AUG 2024 · CHENNAI</div>
+              <h3>Data Analyst</h3>
+              <p class="exp-org">Customer Analytics LLC</p>
+              <ul class="exp-bullets">
+                <li>Analyzed 50K+ customer records using SQL to identify patterns and behavioural insights.</li>
+                <li>Planned 5+ interactive Power BI dashboards for KPI monitoring.</li>
+                <li>Improved data-processing efficiency by optimizing SQL queries and automating reports.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="exp-item">
+            <span class="exp-node" aria-hidden="true"></span>
+            <article class="glass-card exp-card">
+              <div class="exp-scan" aria-hidden="true"></div>
+              <div class="exp-meta">LEADERSHIP &amp; COMMUNITY</div>
+              <h3>CSI Hosting Leader · valid till 2027</h3>
+              <p class="exp-org">Computer Society of India chapter</p>
+              <ul class="exp-bullets" style="margin-bottom:1.1rem">
+                <li>Led hosting and coordination for CSI events, ensuring smooth execution and active audience engagement.</li>
+              </ul>
+              <h3>Open Contributor</h3>
+              <p class="exp-org">GirlScript Summer of Code (GSSoC)</p>
+              <ul class="exp-bullets">
+                <li>Selected as an Open Contributor, contributing to real-world open-source projects on GitHub.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & CERTIFICATIONS -->
+    <section id="education">
+      <div class="container two-col-grid">
+        <div>
+          <div class="section-header" style="margin-bottom:1.5rem">
+            <span class="eyebrow">Education</span>
+            <h2 class="section-title">Academic <span class="accent-text">Foundation.</span></h2>
+            <div class="section-bar"></div>
+          </div>
+          <div class="edu-stack">
+            <article class="glass-card edu-card">
+              <div class="exp-meta">2023 — 2027</div>
+              <h3>B.Tech, Information Technology</h3>
+              <p>St. Joseph's College of Engineering, Chennai</p>
+              <p style="color:var(--accent);font-weight:600;margin-top:0.35rem">CGPA: 8.64</p>
+            </article>
+            <article class="glass-card edu-card">
+              <div class="exp-meta">2022 — 2023</div>
+              <h3>CBSE Class XII (Higher Secondary)</h3>
+              <p>Asan Memorial Senior Secondary School, Chennai</p>
+              <p style="color:var(--accent);font-weight:600;margin-top:0.35rem">Percentage: 90.2%</p>
+            </article>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-header" style="margin-bottom:1.5rem">
+            <span class="eyebrow">Certifications</span>
+            <h2 class="section-title">Continuous <span class="accent-text">Learning.</span></h2>
+            <div class="section-bar"></div>
+          </div>
+          <div class="cert-stack" id="certStack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Recognition &amp; Milestones</span>
+          <h2 class="section-title">Key <span class="accent-text">Achievements.</span></h2>
+          <div class="section-bar"></div>
+        </div>
+
+        <div class="achievements-grid">
+          <article class="glass-card ach-card">
+            <div class="ach-top">
+              <i class="fas fa-trophy" aria-hidden="true"></i>
+              <span class="ach-tag">FINALIST</span>
+            </div>
+            <h3>MAKEATHON 1.0 &amp; 2.0</h3>
+            <p>Finalist for an AI-based interview preparation system using voice and posture analysis.</p>
+          </article>
+
+          <article class="glass-card ach-card">
+            <div class="ach-top">
+              <i class="fas fa-leaf" aria-hidden="true"></i>
+              <span class="ach-tag">FINALIST</span>
+            </div>
+            <h3>HackIndia</h3>
+            <p>Built an AI-driven forest resource assessment platform for environmental analytics at a national-level hackathon.</p>
+          </article>
+
+          <article class="glass-card ach-card">
+            <div class="ach-top">
+              <i class="fas fa-medal" aria-hidden="true"></i>
+              <span class="ach-tag">WINNER</span>
+            </div>
+            <h3>ZENITH26 Symposium</h3>
+            <p>1st prize in InnoQuiz, a technical quiz event, and 2nd place in Codebreakers.</p>
+          </article>
+
+          <article class="glass-card ach-card">
+            <div class="ach-top">
+              <i class="fas fa-people-group" aria-hidden="true"></i>
+              <span class="ach-tag">LEADERSHIP</span>
+            </div>
+            <h3>School Pupil Leader</h3>
+            <p>Represented the student body and led coordination of major school and inter-school events.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">What I Work With</span>
+          <h2 class="section-title">Technical <span class="accent-text">Skills.</span></h2>
+          <div class="section-bar"></div>
+          <p class="section-sub">Technologies I've used across coursework, full-stack projects, hackathons, and internships.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass-card skill-card">
+            <h3><i class="fas fa-terminal" aria-hidden="true"></i> Programming Languages</h3>
+            <div class="tech-chips">
+              <span class="chip">Java</span><span class="chip">Python</span><span class="chip">C</span><span class="chip">SQL</span>
+            </div>
+          </article>
+          <article class="glass-card skill-card">
+            <h3><i class="fas fa-window-maximize" aria-hidden="true"></i> Frontend</h3>
+            <div class="tech-chips">
+              <span class="chip">React.js</span><span class="chip">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS</span>
+            </div>
+          </article>
+          <article class="glass-card skill-card">
+            <h3><i class="fas fa-gears" aria-hidden="true"></i> Backend</h3>
+            <div class="tech-chips">
+              <span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Spring Boot</span><span class="chip">REST APIs</span>
+            </div>
+          </article>
+          <article class="glass-card skill-card">
+            <h3><i class="fas fa-database" aria-hidden="true"></i> Databases</h3>
+            <div class="tech-chips">
+              <span class="chip">MongoDB</span><span class="chip">SQL</span>
+            </div>
+          </article>
+          <article class="glass-card skill-card">
+            <h3><i class="fas fa-cloud" aria-hidden="true"></i> Cloud</h3>
+            <div class="tech-chips">
+              <span class="chip">AWS</span>
+            </div>
+          </article>
+          <article class="glass-card skill-card">
+            <h3><i class="fas fa-toolbox" aria-hidden="true"></i> Tools &amp; Platforms</h3>
+            <div class="tech-chips">
+              <span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Figma</span><span class="chip">Tableau</span><span class="chip">Power BI</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Infinite Software & Tools Marquee -->
+        <div class="marquee-wrap" aria-label="Technologies strip">
+          <div class="marquee-track">
+            <span class="marquee-pill"><i class="fab fa-java"></i> Java</span>
+            <span class="marquee-pill"><i class="fab fa-react"></i> React.js</span>
+            <span class="marquee-pill"><i class="fab fa-node-js"></i> Node.js</span>
+            <span class="marquee-pill"><i class="fas fa-leaf"></i> Spring Boot</span>
+            <span class="marquee-pill"><i class="fab fa-python"></i> Python</span>
+            <span class="marquee-pill"><i class="fas fa-database"></i> MongoDB</span>
+            <span class="marquee-pill"><i class="fab fa-aws"></i> AWS</span>
+            <span class="marquee-pill"><i class="fab fa-figma"></i> Figma</span>
+            <span class="marquee-pill"><i class="fab fa-github"></i> GitHub</span>
+            <span class="marquee-pill"><i class="fas fa-chart-bar"></i> Power BI</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="marquee-pill"><i class="fab fa-java"></i> Java</span>
+            <span class="marquee-pill"><i class="fab fa-react"></i> React.js</span>
+            <span class="marquee-pill"><i class="fab fa-node-js"></i> Node.js</span>
+            <span class="marquee-pill"><i class="fas fa-leaf"></i> Spring Boot</span>
+            <span class="marquee-pill"><i class="fab fa-python"></i> Python</span>
+            <span class="marquee-pill"><i class="fas fa-database"></i> MongoDB</span>
+            <span class="marquee-pill"><i class="fab fa-aws"></i> AWS</span>
+            <span class="marquee-pill"><i class="fab fa-figma"></i> Figma</span>
+            <span class="marquee-pill"><i class="fab fa-github"></i> GitHub</span>
+            <span class="marquee-pill"><i class="fas fa-chart-bar"></i> Power BI</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-header" style="margin-bottom:1.2rem">
+            <span class="eyebrow">Get In Touch</span>
+            <h2 class="section-title">Let's build something <span class="accent-text">meaningful.</span></h2>
+            <div class="section-bar"></div>
+            <p class="section-sub">Open to internships, collaborations, and conversations about software. Send a message via Formspree or connect directly.</p>
+          </div>
+
+          <div class="contact-cards">
+            <a href="https://wa.me/917397470456" target="_blank" rel="noopener noreferrer" class="glass-card contact-quick-card">
+              <span class="contact-quick-icon whatsapp"><i class="fab fa-whatsapp"></i></span>
+              <div>
+                <small>WhatsApp</small>
+                <strong>+91 73974 70456</strong>
+              </div>
+              <span class="contact-quick-arrow">Chat now →</span>
+            </a>
+
+            <a href="tel:+917397470456" class="glass-card contact-quick-card">
+              <span class="contact-quick-icon"><i class="fas fa-phone"></i></span>
+              <div>
+                <small>Call</small>
+                <strong>+91 73974 70456</strong>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/mohammed-faiz-a82623290/" target="_blank" rel="noopener noreferrer" class="glass-card contact-quick-card">
+              <span class="contact-quick-icon"><i class="fab fa-linkedin-in"></i></span>
+              <div>
+                <small>LinkedIn</small>
+                <strong>mohammed-faiz</strong>
+              </div>
+            </a>
+
+            <a href="https://github.com/FAIZ1409" target="_blank" rel="noopener noreferrer" class="glass-card contact-quick-card">
+              <span class="contact-quick-icon"><i class="fab fa-github"></i></span>
+              <div>
+                <small>GitHub</small>
+                <strong>FAIZ1409</strong>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="glass-card contact-form-card">
+          <div class="direct-email-bar">
+            <div>
+              <small style="display:block;font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;">Direct Inquiries</small>
+              <a href="mailto:faizacct@gmail.com" style="font-weight:700;color:var(--accent)">faizacct@gmail.com</a>
+            </div>
+            <span class="availability-pill"><span class="status-dot" aria-hidden="true"></span> Open to Opportunities</span>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="contactName">Your Name</label>
+                <input id="contactName" name="name" type="text" required autocomplete="name" placeholder="Your Name">
+              </div>
+              <div class="field">
+                <label for="contactEmail">Your Email</label>
+                <input id="contactEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+              </div>
+            </div>
+            <div class="field">
+              <label for="contactSubject">Subject</label>
+              <input id="contactSubject" name="subject" type="text" required placeholder="Internship / Collaboration">
+            </div>
+            <div class="field">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" required placeholder="Tell me about your idea, role, or project..."></textarea>
+            </div>
+            <button type="submit" id="submitBtn" class="btn btn-primary" data-magnetic style="justify-self:start">
+              <span id="submitText">Send Message</span> <i class="fas fa-paper-plane"></i>
+            </button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="footerYear">2026</span> Mohammed Faiz Y. All rights reserved.</span>
+      <span>Crafted with Three.js &amp; GSAP</span>
+    </div>
+  </footer>
+
+  <!-- Bottom Quick-Nav Dock -->
+  <nav class="bottom-dock" aria-label="Quick navigation dock">
+    <a href="#home" class="dock-btn" title="Home" aria-label="Home"><i class="fas fa-home"></i></a>
+    <a href="#projects" class="dock-btn" title="Projects" aria-label="Projects"><i class="fas fa-briefcase"></i></a>
+    <a href="#experience" class="dock-btn" title="Experience" aria-label="Experience"><i class="fas fa-building"></i></a>
+    <a href="#contact" class="dock-btn" title="Contact" aria-label="Contact"><i class="fas fa-envelope"></i></a>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <a href="Faiz_FSD_Resume.pdf" target="_blank" rel="noopener noreferrer" class="dock-resume">
+      <i class="fas fa-file-pdf"></i> <span>Resume</span>
+    </a>
+    <button id="themeToggleDock" class="dock-btn" type="button" aria-label="Switch theme"><i class="fas fa-sun"></i></button>
+  </nav>
+
+  <!-- Accessible Detail Modal (Projects & Certifications) -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <span id="modalCategory" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.1em;"></span>
+          <h3 id="modalTitle" style="font-size:1.25rem;margin-top:0.15rem;"></h3>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="modalPrev" class="icon-btn" aria-label="Previous item"><i class="fas fa-chevron-left"></i></button>
+          <button type="button" id="modalNext" class="icon-btn" aria-label="Next item"><i class="fas fa-chevron-right"></i></button>
+          <button type="button" id="modalClose" class="icon-btn" aria-label="Close modal"><i class="fas fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Faiz Assistant Chatbot -->
+  <div class="bot-widget">
+    <div class="bot-window" id="botWindow" role="dialog" aria-label="Faiz Assistant chat" aria-hidden="true">
+      <div class="bot-head">
+        <div>
+          <strong style="display:block;font-size:0.95rem">Faiz Assistant</strong>
+          <small style="opacity:0.88;font-size:0.72rem">Ask about Faiz's skills &amp; work</small>
+        </div>
+        <button id="botClose" type="button" aria-label="Close chat"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="bot-msgs" id="botMsgs" aria-live="polite"></div>
+      <form class="bot-form" id="botForm">
+        <input id="botInput" type="text" placeholder="Ask a question..." autocomplete="off" aria-label="Type your question">
+        <button type="submit" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+    <button class="bot-toggle" id="botToggle" type="button" aria-label="Open Faiz Assistant" aria-expanded="false">
+      <i class="fas fa-robot"></i>
+    </button>
+  </div>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/main.js?v=6"></script>
+</body>
+</html>

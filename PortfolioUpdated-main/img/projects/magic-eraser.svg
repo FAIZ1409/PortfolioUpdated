@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050b1a"/>
+      <stop offset="100%" stop-color="#0c1836"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+  <path d="M80 240 C220 90 420 240 580 100" fill="none" stroke="url(#acc)" stroke-width="3" stroke-opacity="0.65"/>
+  <polygon points="320,75 350,145 425,145 365,190 385,260 320,215 255,260 275,190 215,145 290,145" fill="none" stroke="url(#acc)" stroke-width="2.5" stroke-opacity="0.85"/>
+  <rect x="28" y="24" width="210" height="28" rx="14" fill="rgba(15,23,42,0.78)" stroke="#a855f7" stroke-opacity="0.45"/>
+  <text x="44" y="42" fill="#a855f7" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1.5">AR · HAND TRACKING</text>
+  <text x="32" y="318" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="34" font-weight="800" letter-spacing="-0.5">Magic Eraser</text>
+</svg>
