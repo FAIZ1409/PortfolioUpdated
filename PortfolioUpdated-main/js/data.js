@@ -26,22 +26,6 @@ export const ROLES = [
 
 export const PROJECTS = [
   {
-    id: 'areniq',
-    title: 'ArenIQ — Water Body Encroachment Monitoring',
-    category: 'Full-stack + ML',
-    filters: ['fullstack', 'ai'],
-    image: 'img/projects/areniq.svg',
-    whatItIs: 'Satellite + citizen-reporting platform that detects and classifies water body encroachments.',
-    whyUseIt: 'Automates illegal dumping, sand mining, and construction monitoring across 100+ reports in real time.',
-    contribution: [
-      'Built Flutter mobile reporting app (OTP auth, GPS tagging, Supabase) & React/Node.js APIs.',
-      'Automated Sentinel-2 NDWI satellite retrieval via Copernicus CDSE API.',
-      'Trained Random Forest classifier (75% accuracy) for encroachment categories.',
-    ],
-    tech: ['Flutter', 'React', 'Node.js', 'Python', 'Supabase'],
-    url: 'https://github.com/FAIZ1409/ArenIQ',
-  },
-  {
     id: 'solartrace',
     title: 'SolarTrace — Geospatial Solar Siting',
     category: 'Full-stack · Geospatial',
@@ -56,6 +40,22 @@ export const PROJECTS = [
     ],
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
     url: '',
+  },
+  {
+    id: 'areniq',
+    title: 'ArenIQ — Water Body Encroachment Monitoring',
+    category: 'Full-stack + ML',
+    filters: ['fullstack', 'ai'],
+    image: 'img/projects/areniq.svg',
+    whatItIs: 'Satellite + citizen-reporting platform that detects and classifies water body encroachments.',
+    whyUseIt: 'Automates illegal dumping, sand mining, and construction monitoring across 100+ reports in real time.',
+    contribution: [
+      'Built Flutter mobile reporting app (OTP auth, GPS tagging, Supabase) & React/Node.js APIs.',
+      'Automated Sentinel-2 NDWI satellite retrieval via Copernicus CDSE API.',
+      'Trained Random Forest classifier (75% accuracy) for encroachment categories.',
+    ],
+    tech: ['Flutter', 'React', 'Node.js', 'Python', 'Supabase'],
+    url: 'https://github.com/FAIZ1409/ArenIQ',
   },
   {
     id: 'fra-atlas',
